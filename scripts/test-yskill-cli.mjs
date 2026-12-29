@@ -32,8 +32,8 @@ function expect(condition, message) {
   const result = run(['--help']);
   expect(result.status === 0, '--help should exit 0');
   expect(result.stdout.includes('Usage:'), '--help should print usage');
-  expect(result.stdout.includes('init           project-bootstrap'), '--help should document init preset');
-  expect(result.stdout.includes('writing        humanize-zh, humanize-en'), '--help should document writing preset');
+  expect(/default, core\s+plan-handoff/.test(result.stdout), '--help should document default preset');
+  expect(/writing\s+ui-copy, humanize-zh, humanize-en/.test(result.stdout), '--help should document writing preset');
   expect(!result.stdout.includes('Installing'), '--help should not install skills');
 }
 
@@ -61,7 +61,7 @@ function expect(condition, message) {
 {
   const result = run(['--preset=unknown']);
   expect(result.status === 1, 'unknown preset should exit 1');
-  expect(result.stderr.includes('init, default, core, frontend, writing'), 'unknown preset should list valid presets');
+  expect(result.stderr.includes('default, core, writing'), 'unknown preset should list valid presets');
 }
 
 {

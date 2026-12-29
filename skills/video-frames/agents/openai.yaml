@@ -1,0 +1,4 @@
+interface:
+  display_name: Video Frames
+  short_description: Turn a screen recording into a few timestamped screenshots an agent can read.
+  default_prompt: Use Video Frames to watch this recording and describe the steps and where the problem appears.

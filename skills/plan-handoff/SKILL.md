@@ -8,7 +8,7 @@ license: "MIT. Workflow adapted from emilkowalski/skills improve-animations. See
 
 An audit-then-plan workflow: spend the capable model where judgment compounds — understanding the codebase, deciding what is worth fixing, writing the spec — and hand execution to any agent, including cheaper models.
 
-It does ONE thing: survey a codebase for one focus area, then produce prioritized findings and self-contained implementation plans. It does not review a single diff (use a review skill, e.g. `web-ui-audit` for UI code), and it does not touch source code outside the `execute` verb.
+It does ONE thing: survey a codebase for one focus area, then produce prioritized findings and self-contained implementation plans. It does not review a single diff (use a review skill, e.g. Vercel's `web-design-guidelines` for UI code), and it does not touch source code outside the `execute` verb.
 
 ## Operating Posture
 
@@ -30,7 +30,7 @@ Map the territory before judging it:
 
 - **Focus area**: confirm the single focus this run audits. If the user named none, ask; do not audit "everything".
 - **Stack and conventions**: frameworks, existing patterns, naming, where the focus area's code lives. Plans must extend the repo's conventions, not invent parallel ones.
-- **The bar**: establish the standards you will audit against, in this order — repo config and docs (lint rules, CI checks, style docs), then an installed skill covering the focus area (e.g. `react-performance`, `postgres-best-practices`, `web-ui-audit` references), then your own knowledge. Whatever the source, every rule you apply must be inlined into findings and plans with exact values — the executor may have none of these sources.
+- **The bar**: establish the standards you will audit against, in this order — repo config and docs (lint rules, CI checks, style docs), then an installed skill covering the focus area (e.g. `postgres-best-practices`, or Vercel's `vercel-react-best-practices` and `web-design-guidelines`), then your own knowledge. Whatever the source, every rule you apply must be inlined into findings and plans with exact values — the executor may have none of these sources.
 - **Leverage map**: which paths are hot, user-facing, or frequently changed. This drives severity.
 
 ### Phase 2 — Audit

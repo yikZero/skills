@@ -4,9 +4,9 @@
 
 A personal Agent Skills catalog for Claude Code and Codex.
 
-Agents are capable, but they come with no defaults of their own. Left alone they hand-roll a component a library already does better, write migrations that lock a hot table, ship prose that reads machine-written, and pad reviews with findings to look productive. Each skill here encodes a reviewed workflow — exact values, hard rules, required output formats, and what *not* to do — so an agent inherits working defaults instead of improvising them.
+Agents are capable, but they come with no defaults of their own. Left alone they write migrations that lock a hot table, fill an interface with explanations nobody needs, ship prose that reads machine-written, and fix a bug without watching the recording that came with it. Each skill here encodes a reviewed workflow — exact values, hard rules, required output formats, and what *not* to do — so an agent inherits working defaults instead of improvising them.
 
-Most skills are distilled from strong public sources and adapted into one portable format that installs into both agents. Sources are credited in each skill's `README.md` or `NOTICE.md`.
+Each one was written or substantially reworked here, in one portable format that installs into both agents. Sources are credited in each skill's `README.md` or `NOTICE.md`.
 
 ## Install
 
@@ -18,9 +18,7 @@ With no arguments this opens a menu:
 
 ```text
 What do you want to install?
-> Project init
-  Improve a codebase
-  Frontend bundle
+> Improve a codebase
   Writing bundle
   Pick individual skills
   Install all
@@ -29,9 +27,7 @@ What do you want to install?
 In non-interactive shells, pass a selection explicitly so it cannot accidentally install everything:
 
 ```bash
-npx yskill --preset init
 npx yskill --preset default
-npx yskill --preset frontend
 npx yskill --preset writing
 npx yskill --skill plan-handoff
 npx yskill --all
@@ -41,32 +37,37 @@ npx yskill --all
 
 ## Skills
 
-**Plan & bootstrap**
-
-- **[project-bootstrap](skills/project-bootstrap/)** — turn a product, app, automation, or library idea into a ready-to-build baseline: docs discovery, runtime selection, control docs, validation, first-workflow handoff.
-- **[plan-handoff](skills/plan-handoff/)** — audit a codebase in one focus area, then write prioritized, self-contained plans into `plans/` that any executor agent, including cheaper models, can apply with zero extra context.
-
-**Frontend**
-
-- **[design](skills/design/)** — frontend UI design review and refinement in nine passes: `audit`, `critique`, `polish`, `harden`, `layout`, `typeset`, `colorize`, `clarify`, `distill`.
-- **[web-ui-audit](skills/web-ui-audit/)** — terse `file:line` audits against Vercel's Web Interface Guidelines.
-- **[react-composition](skills/react-composition/)** — review and refactor React component APIs, state ownership, and composition patterns.
-- **[react-performance](skills/react-performance/)** — review and improve React or Next.js performance using Vercel-style rules.
-- **[shadcn-ui](skills/shadcn-ui/)** — add, customize, and review shadcn/ui components with CLI-backed workflows.
-- **[tailwind-design-system](skills/tailwind-design-system/)** — build and audit Tailwind CSS design systems, tokens, variants, and component patterns.
-
-**Backend**
-
-- **[postgres-best-practices](skills/postgres-best-practices/)** — production-proven PostgreSQL rules: schema and data types, indexing, query tuning, lock-safe migrations, scaling.
-
 **Writing**
 
-- **[humanize-zh](skills/humanize-zh/)** — 给中文稿件去 AI 味: six-layer pattern table, honesty rules against fabricated specificity, pre-delivery checklist.
+- **[ui-copy](skills/ui-copy/)** — write, trim, and review Chinese and English interface copy: buttons, errors, dialogs, empty states, i18n strings, and crypto wallet screens.
+- **[humanize-zh](skills/humanize-zh/)** — 给中文稿件去 AI 味: six-layer pattern table, honesty rules against fabricated specificity, tests that find filler, pre-delivery checklist.
 - **[humanize-en](skills/humanize-en/)** — strip AI flavor from English prose with a 27-pattern table and the same honesty rules.
+
+**Engineering**
+
+- **[video-frames](skills/video-frames/)** — turn a screen recording into a few timestamped screenshots, so an agent that reads images but not video can watch a bug report.
+- **[plan-handoff](skills/plan-handoff/)** — audit a codebase in one focus area, then write prioritized, self-contained plans into `plans/` that any executor agent, including cheaper models, can apply with zero extra context.
+- **[postgres-best-practices](skills/postgres-best-practices/)** — production-proven PostgreSQL rules: schema and data types, indexing, query tuning, lock-safe migrations, scaling.
 
 **Meta**
 
 - **[skill-authoring](skills/skill-authoring/)** — create, update, and validate portable Agent Skills; carries the standards and design patterns this catalog follows.
+
+### Skills from others
+
+This catalog used to carry adapted copies of some of these. Their authors keep them current, so install them from the source.
+
+| For | Install |
+| --- | --- |
+| Interface design and critique | `npx impeccable install` ([pbakaus/impeccable](https://github.com/pbakaus/impeccable)) |
+| Motion, gestures, prototypes, worst-case UI data | `npx skills add emilkowalski/skills` |
+| Web interface audit | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines` |
+| React and Next.js performance | `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices` |
+| React component APIs | `npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns` |
+| shadcn/ui | `npx skills add shadcn-ui/ui --skill shadcn` |
+| Tailwind design systems | `npx skills add wshobson/agents --skill tailwind-design-system` |
+| SwiftUI | `npx skills add AvdLee/SwiftUI-Agent-Skill --skill swiftui-expert-skill` |
+| Swift concurrency | `npx skills add AvdLee/Swift-Concurrency-Agent-Skill --skill swift-concurrency` |
 
 ### Plan handoff
 
@@ -102,7 +103,7 @@ scripts/           validate-skills.mjs
 npm run validate
 npm run test:cli
 npx skills@latest add . --list
-npx skills add /path/to/skills --skill design   # local install test from a consuming project
+npx skills add /path/to/skills --skill ui-copy   # local install test from a consuming project
 ```
 
 `npx skills add yikZero/skills --list` temporarily clones the repository to inspect skills; it should not write `.agents/`, `.claude/`, or `skills-lock.json` into this source repository.

@@ -11,6 +11,10 @@ Create a skill when the workflow is reusable and specific enough to improve futu
 - Tool usage that needs exact commands, examples, or references.
 - A deterministic helper script that agents keep rewriting.
 
+Do not copy a skill that its author still maintains. A copy goes stale within weeks, and this catalog has removed six for that reason. Add the upstream install command to "Skills from others" in `README.md` instead. Copy only when the result is substantially different, and credit the source in `NOTICE.md`.
+
+This repository is public. Before adding a skill that grew out of private work, remove company names, internal links, ticket numbers, message samples, account names, and absolute paths.
+
 Do not create a skill for one-off project facts. Put those in the target project's `AGENTS.md` instead.
 
 ## Asking an AI to Add Skills
@@ -18,13 +22,13 @@ Do not create a skill for one-off project facts. Put those in the target project
 For a new skill, use this prompt:
 
 ```text
-In /Users/yikzero/Code/skills, add a new <topic> skill. Follow AGENTS.md and docs/ADDING_SKILLS.md. Keep it portable for Claude Code and Codex. Finish by running npm run validate, npx skills@latest add . --list, and git status --short --ignored.
+In this repository, add a new <topic> skill. Follow AGENTS.md and docs/ADDING_SKILLS.md. Keep it portable for Claude Code and Codex. Finish by running npm run validate, npx skills@latest add . --list, and git status --short --ignored.
 ```
 
 For migrating an existing skill, use this prompt:
 
 ```text
-Copy the skill from <source path or repo> into /Users/yikzero/Code/skills. Copy only the clean skills/<name>/ package. Do not copy .agents, .claude, skills-lock.json, .skill-lock.json, node_modules, or .git. Validate with npm run validate and npx skills@latest add . --list.
+Copy the skill from <source path or repo> into this repository. Copy only the clean skills/<name>/ package. Do not copy .agents, .claude, skills-lock.json, .skill-lock.json, node_modules, or .git. Validate with npm run validate and npx skills@latest add . --list.
 ```
 
 The agent should report:

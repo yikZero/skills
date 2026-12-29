@@ -37,6 +37,9 @@ function parseFrontmatter(content, file) {
     if (!line.trim() || line.startsWith('  ')) continue;
     const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
     if (!match) continue;
+    if (/^[^'"\[{|>].*:\s/.test(match[2])) {
+      errors.push(`${file}: quote "${match[1]}"; an unquoted value with ": " is invalid YAML and the skills CLI skips the skill`);
+    }
     fields[match[1]] = match[2].replace(/^['"]|['"]$/g, '').trim();
   }
   return { fields, raw };

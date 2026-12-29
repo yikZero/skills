@@ -19,8 +19,8 @@ This repository also publishes a thin npm shortcut:
 ```bash
 npx yskill
 npx yskill --list
-npx yskill --preset init
-npx yskill --preset frontend
+npx yskill --preset default
+npx yskill --preset writing
 npx yskill --skill plan-handoff
 ```
 
@@ -31,18 +31,14 @@ install target should be explicit. Use `-y` only for non-interactive installs.
 
 ```text
 What do you want to install?
-> Project init
-  Improve a codebase
-  Frontend bundle
+> Improve a codebase
   Writing bundle
   Pick individual skills
   Install all
 ```
 
-`--preset init` expands to `project-bootstrap`.
 `--preset default` (alias `core`) expands to `plan-handoff`.
-`--preset frontend` expands to `design`, `web-ui-audit`, `react-performance`, `react-composition`, `shadcn-ui`, and `tailwind-design-system`.
-`--preset writing` expands to `humanize-zh` and `humanize-en`.
+`--preset writing` expands to `ui-copy`, `humanize-zh`, and `humanize-en`.
 In non-interactive shells, `yskill` requires an explicit selection such as `--preset`, `--skill`, `--all`, or `--list`; it must not fall through to the upstream CLI's default install behavior.
 
 Useful shorthand:
