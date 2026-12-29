@@ -1,6 +1,6 @@
 # Humanize (中文改稿)
 
-Strip AI flavor from Chinese drafts. Rewrite and review modes only, no ghostwriting: a 30-pattern table across six layers (词汇、句式、结构、标点、语气、内容), honesty rules against fabricated anecdotes and numbers, anti-overcorrection guidance, and a pre-delivery checklist with scoring. English counterpart: `humanize-en`.
+Strip AI flavor from Chinese drafts. Rewrite, review, and tidy dictated notes; no ghostwriting: a 30-pattern table across six layers (词汇、句式、结构、标点、语气、内容), honesty rules against fabricated anecdotes and numbers, four tests that find filler paragraphs, anti-overcorrection guidance, and a pre-delivery checklist with scoring. English counterpart: `humanize-en`.
 
 ## Install
 

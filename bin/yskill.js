@@ -10,31 +10,14 @@ const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.u
 // The PRESETS map, menu choices, help text, and dispatch all derive from it.
 const PRESET_DEFS = [
   {
-    flags: ['init'],
-    menu: 'Project init',
-    skills: ['project-bootstrap'],
-  },
-  {
     flags: ['default', 'core'],
     menu: 'Improve a codebase',
     skills: ['plan-handoff'],
   },
   {
-    flags: ['frontend'],
-    menu: 'Frontend bundle',
-    skills: [
-      'design',
-      'web-ui-audit',
-      'react-performance',
-      'react-composition',
-      'shadcn-ui',
-      'tailwind-design-system',
-    ],
-  },
-  {
     flags: ['writing'],
     menu: 'Writing bundle',
-    skills: ['humanize-zh', 'humanize-en'],
+    skills: ['ui-copy', 'humanize-zh', 'humanize-en'],
   },
 ];
 
